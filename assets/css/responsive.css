@@ -1,0 +1,30 @@
+/* Pokhara Cafe stylesheet scaffold. */
+@media (max-width: 1024px) {
+    .grid-4, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+    .section { padding: 68px 0; }
+    .nav-toggle { display: flex; }
+    .nav-menu {
+        position: fixed;
+        top: 80px; left: 0; right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 32px 24px;
+        gap: 20px;
+        border-bottom: 1px solid var(--grey);
+        transform: translateY(-120%);
+        transition: transform 0.3s ease;
+        z-index: 999;
+    }
+    .nav-menu.open { transform: translateY(0); }
+    .grid-2, .grid-3, .form-grid, .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero { min-height: 78vh; }
+    .hero::before { background: rgba(255,255,255,0.85); }
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    .whatsapp-float span { display: none; }
+    .whatsapp-float { padding: 14px; }
+}
