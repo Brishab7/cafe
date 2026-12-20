@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokhara Cafe — Specialty Coffee &amp; White-Themed Cafe in Pokhara</title>
+<meta name="description" content="Static demo of Pokhara Cafe in Pokhara, Nepal. Specialty coffee, artisanal bakery, desserts and a peaceful white-themed atmosphere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<style>
+.demo-note{background:#111;color:#fff;text-align:center;padding:9px 16px;font-size:.8rem;letter-spacing:.04em}
+.demo-note a{text-decoration:underline}
+.menu-card-hidden{display:none}
+.form-note{color:var(--muted);font-size:.9rem;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="demo-note">Static GitHub Pages demo — menu, gallery and forms are for preview only. The full PHP/MySQL version is in this repository.</div>
+<header class="site-header" id="siteHeader">
+  <div class="container nav-container">
+    <a href="#home" class="brand-logo" aria-label="Pokhara Cafe"><span>POKHARA CAFE</span></a>
+    <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reservation">Reservations</a>
+      <a href="#contact">Contact</a>
+      <a href="#menu" class="btn btn-dark btn-nav">Explore Menu</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero" style="background-image:url('uploads/gallery/aboutme%20picture.jpeg')">
+  <div class="container hero-content">
+    <span class="eyebrow">Pokhara, Nepal</span>
+    <h1>A Little Escape in Every Cup.</h1>
+    <p>Discover exceptional coffee, delightful flavours, and beautiful moments at Pokhara Cafe.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-dark">Explore Our Menu</a>
+      <a href="#reservation" class="btn btn-outline">Visit Our Cafe</a>
+    </div>
+  </div>
+  <a href="#about" class="scroll-indicator" aria-label="Scroll down">Scroll</a>
+</section>
+
+<section class="section" id="about">
+  <div class="container grid-2">
+    <div>
+      <span class="eyebrow">Our Philosophy</span>
+      <h2>More Than Coffee. It’s an Experience.</h2>
+      <p style="margin-top:20px;color:var(--muted)">Nestled in the serene heart of Pokhara, Pokhara Cafe is a minimalist white-themed sanctuary built around specialty Himalayan coffee, artisanal bakery, and unhurried conversation.</p>
+      <ul class="feature-list">
+        <li>Small-batch roasted Himalayan Arabica &amp; precision espresso</li>
+        <li>Calm, sunlit white-themed interior crafted for unhurried moments</li>
+        <li>Freshly baked pastries, plated desserts, and all-day kitchen fare</li>
+      </ul>
+      <a href="#menu" class="btn btn-outline" style="margin-top:32px">Discover Our Menu</a>
+    </div>
+    <div class="editorial-image"><img src="uploads/gallery/aboutme%20picture.jpeg" alt="White-themed interior at Pokhara Cafe" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="section section-ivory" id="menu">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="eyebrow">Curated Selections</span>
+      <h2>Signature Menu Preview</h2>
+      <p>Demo menu items and prices in Nepali Rupees (NPR), based on the cafe project categories.</p>
+    </div>
+    <div class="menu-controls">
+      <div style="flex:1;min-width:240px"><input type="search" id="menuSearch" class="search-input" placeholder="Search coffee, desserts, meals..." aria-label="Search menu items"></div>
+    </div>
+    <div class="category-pills" role="tablist" aria-label="Menu Categories">
+      <button type="button" class="cat-pill active" data-category="all">All Items</button>
+      <button type="button" class="cat-pill" data-category="hot-coffee">Hot Coffee</button>
+      <button type="button" class="cat-pill" data-category="cold-coffee">Cold Coffee</button>
+      <button type="button" class="cat-pill" data-category="bakery">Bakery and Desserts</button>
+      <button type="button" class="cat-pill" data-category="meals">Snacks and Meals</button>
+    </div>
+    <div class="grid-3" id="menuGrid">
+      <article class="product-card" data-category="hot-coffee" data-name="himalayan cappuccino coffee">
+        <div class="product-thumb"><span class="badge">Featured</span><img src="uploads/products/1364a82780dc45b703e22d72.jpg" alt="Himalayan Cappuccino" loading="lazy"></div>
+        <div class="product-body"><div class="product-meta"><h3 class="product-title">Himalayan Cappuccino</h3><span class="product-price">NPR 320</span></div><p class="product-desc">Small-batch Himalayan Arabica, steamed milk and a soft cocoa finish.</p></div>
+      </article>
+      <article class="product-card" data-category="hot-coffee" data-name="cafe latte espresso milk">
+        <div class="product-thumb"><img src="uploads/products/5fda7b1e2d2572d2d62209eb.jpg" alt="Cafe Latte" loading="lazy"></div>
+        <div class="product-body"><div class="product-meta"><h3 class="product-title">Cafe Latte</h3><span class="product-price">NPR 350</span></div><p class="product-desc">Smooth espresso with silky milk, crafted for slow mornings.</p></div>
+      </article>
+      <article class="product-card" data-category="cold-coffee" data-name="iced cold brew coffee">
+        <div class="product-thumb"><span class="badge">Featured</span><img src="uploads/products/4b7c010f9bb09a1ebd503af1.jpg" alt="Iced Cold Brew" loading="lazy"></div>
+        <div class="product-body"><div class="product-meta"><h3 class="product-title">Iced Cold Brew</h3><span class="product-price">NPR 380</span></div><p class="product-desc">Slow-steeped coffee served over ice with a clean, sweet finish.</p></div>
+      </article>
+      <article class="product-card" data-category="bakery" data-name="berry dessert cake pastry">
+        <div class="product-thumb"><img src="uploads/products/6c28b39d02c727e5dca7f981.jpg" alt="Berry Dessert" loading="lazy"></div>
+        <div class="product-body"><div class="product-meta"><h3 class="product-title">Berry Dessert</h3><span class="product-price">NPR 420</span></div><p class="product-desc">A plated cafe dessert with fresh berry brightness.</p></div>
+      </article>
+      <article class="product-card" data-category="bakery" data-name="butter croissant bakery pastry">
+        <div class="product-thumb"><img src="uploads/products/7d588367b4798e19589af2b5.jpg" alt="Butter Croissant" loading="lazy"></div>
+        <div class="product-body"><div class="product-meta"><h3 class="product-title">Butter Croissant</h3><span class="product-price">NPR 280</span></div><p class="product-desc">Flaky, golden and baked for pairing with espresso.</p></div>
+      </article>
+      <article class="product-card" data-category="meals" data-name="cafe brunch meal sandwich">
+        <div class="product-thumb"><img src="uploads/products/c186d6c2dea28c2279c41998.jpg" alt="Cafe Brunch Plate" loading="lazy"></div>
+        <div class="product-body"><div class="product-meta"><h3 class="product-title">Cafe Brunch Plate</h3><span class="product-price">NPR 650</span></div><p class="product-desc">All-day kitchen fare for relaxed lakeside gatherings.</p></div>
+      </article>
+    </div>
+    <p id="menuEmpty" style="display:none;text-align:center;padding:48px 0;color:var(--muted)">No menu items match your current filter.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-2">
+    <div class="editorial-image"><img src="uploads/gallery/aboutme%20picture.jpeg" alt="Minimalist seating and espresso bar in Pokhara" loading="lazy"></div>
+    <div>
+      <span class="eyebrow">The Space</span>
+      <h2>Designed in White. Warmed by Hospitality.</h2>
+      <p style="margin-top:20px;color:var(--muted)">Clean architectural lines, natural daylight, and warm beige textures come together to create Pokhara’s most peaceful retreat—whether you are starting your morning over a pour-over, working remotely, or catching up with friends over dessert.</p>
+      <div style="margin-top:32px;display:flex;gap:16px;flex-wrap:wrap"><a href="#gallery" class="btn btn-outline">View Gallery</a><a href="#reservation" class="btn btn-dark">Reserve a Table</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-ivory" id="gallery">
+  <div class="container">
+    <div class="section-header centered"><span class="eyebrow">Visual Journal</span><h2>Inside Pokhara Cafe</h2><p>Coffee pours, sunlit corners, and plated moments shared from our tables.</p></div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="uploads/gallery/aboutme%20picture.jpeg" alt="Pokhara Cafe interior" loading="lazy"></div>
+      <div class="gallery-item"><img src="uploads/products/1364a82780dc45b703e22d72.jpg" alt="Coffee at Pokhara Cafe" loading="lazy"></div>
+      <div class="gallery-item"><img src="uploads/products/4b7c010f9bb09a1ebd503af1.jpg" alt="Cold coffee at Pokhara Cafe" loading="lazy"></div>
+      <div class="gallery-item"><img src="uploads/products/6c28b39d02c727e5dca7f981.jpg" alt="Dessert at Pokhara Cafe" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reservation">
+  <div class="container" style="max-width:760px">
+    <div class="section-header centered"><span class="eyebrow">Reserve Your Table</span><h2>Table Reservations</h2><p>This static demo shows the reservation form design. It does not save bookings.</p></div>
+    <div class="alert alert-success" id="reservationSuccess" hidden><strong>Demo reservation received.</strong><br>In the full PHP/MySQL version, this request would be saved for staff confirmation.</div>
+    <form id="reservationForm">
+      <div class="form-grid">
+        <div class="form-group"><label for="customer_name">Full Name *</label><input id="customer_name" class="form-control" required></div>
+        <div class="form-group"><label for="phone">Phone / WhatsApp Number *</label><input id="phone" type="tel" class="form-control" required placeholder="+977 98XXXXXXXX"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label for="reservation_date">Date *</label><input id="reservation_date" type="date" class="form-control" required></div>
+        <div class="form-group"><label for="reservation_time">Preferred Time *</label><select id="reservation_time" class="form-control" required><option value="">Select time</option><option>08:00</option><option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option><option>18:00</option><option>20:00</option></select></div>
+      </div>
+      <div class="form-group"><label for="guests">Number of Guests *</label><select id="guests" class="form-control" required><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6 Guests</option></select></div>
+      <div class="form-group"><label for="special_requests">Special Requests (Optional)</label><textarea id="special_requests" rows="4" class="form-control" placeholder="Window seating, celebration notes, dietary preferences..."></textarea></div>
+      <button type="submit" class="btn btn-dark" style="width:100%">Request Reservation — Demo</button>
+    </form>
+  </div>
+</section>
+
+<section class="section section-ivory" id="contact">
+  <div class="container grid-2" style="align-items:start">
+    <div>
+      <span class="eyebrow">Visit Pokhara Cafe</span>
+      <h2>Find Us in Pokhara</h2>
+      <p style="margin:20px 0;color:var(--muted)">Lakeside Road, Ward 6, Pokhara 33700, Nepal</p>
+      <p><strong>Opening Hours:</strong> Daily: 7:00 AM – 10:00 PM</p>
+      <p style="margin-top:8px"><strong>Email:</strong> <a href="mailto:hello@pokharacafe.com">hello@pokharacafe.com</a></p>
+      <p class="form-note">Demo contact details from the project settings. Update them before using this as a real cafe website.</p>
+      <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap"><a href="https://maps.google.com/?q=Lakeside+Pokhara+Nepal" target="_blank" rel="noopener" class="btn btn-dark">Get Directions</a><a href="https://github.com/Brishab7/cafe" target="_blank" rel="noopener" class="btn btn-outline">View Source Repo</a></div>
+    </div>
+    <div><iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3515.7020420000003!2d83.9570!3d28.2096!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3995951e9cb06035%3A0x8670a033b4104675!2sLakeside%2C%20Pokhara!5e0!3m2!1sen!2snp!4v1700000000000" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Pokhara Cafe Location Map"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand"><h3>POKHARA CAFE</h3><p>A minimalist white-themed sanctuary built around specialty Himalayan coffee, artisanal bakery, and unhurried conversation.</p></div>
+    <div class="footer-links"><h4>Explore</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">Our Story</a></li><li><a href="#menu">Digital Menu</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#reservation">Table Reservations</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div class="footer-contact"><h4>Visit Us</h4><p>Lakeside Road, Ward 6, Pokhara 33700, Nepal</p><p><strong>Hours:</strong> Daily: 7:00 AM – 10:00 PM</p><p><a href="mailto:hello@pokharacafe.com">hello@pokharacafe.com</a></p></div>
+  </div>
+  <div class="container footer-bottom"><p>© 2026 POKHARA CAFE. Static demo.</p><p>Full version: PHP + MySQL in this repository.</p></div>
+</footer>
+<script src="assets/js/demo.js" defer></script>
+</body>
+</html>
