@@ -33,7 +33,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'&&hash_equals($_SESSION['csrf']??'',$_POST
 }
 ?>
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pokhara Cafe Admin</title><link rel="stylesheet" href="assets/css/style.css"></head><body>
+<title>Pokhara Cafe Admin</title><link rel="stylesheet" href="assets/css/style.css?v=20261221b"></head><body>
 <main class="wrap" style="padding:48px 0">
 <h1 style="font-size:40px">Pokhara Cafe Admin</h1>
 <?php if($msg):?><div class="notice" style="margin:18px 0"><?=e($msg)?></div><?php endif;?>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokhara Cafe — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=20261221b"></head><body>
+<header class="topbar"><div class="wrap nav">
+<a class="logo" href="index.html"><span class="logo-mark">P</span><span>POKHARA CAFE<small>ADMIN PANEL</small></span></a>
+<nav class="links" style="display:flex"><a href="index.html">← View website</a></nav>
+</div></header>
+<div class="admin-wrap">
+<div id="loginBox" class="panel" style="max-width:440px;margin:60px auto">
+<h2 style="margin-top:0">Cafe admin login</h2>
+<p style="color:var(--muted)">Demo login for the live GitHub Pages version. Data is stored in this browser only — for shared data across devices, deploy the PHP/MySQL version (<code>setup.php</code>) on hosting or connect Supabase.</p>
+<form id="loginForm"><label>Username</label><input id="u" autocomplete="username" value="admin">
+<label>Password</label><input id="p" type="password" autocomplete="current-password" placeholder="admin123 (demo)">
+<button class="btn" style="margin-top:20px;width:100%">Open admin panel</button>
+<p id="loginErr" style="color:#8c2f1b"></p></form></div>
+
+<div id="panel" hidden>
+<h1 style="font-size:42px;margin:10px 0 0">Cafe dashboard</h1>
+<p style="color:var(--muted)">Menu, reservations, gallery, messages and settings — saved instantly in this browser database.</p>
+<div class="stats" id="stats"></div>
+<div class="tabs" id="tabs"></div>
+<div id="tabBody"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script src="assets/js/db.js?v=20261221b"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s);};
+var db=CafeDB.load(localStorage);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function save(){CafeDB.save(localStorage,db);}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},3200);}
+var TABS=['Reservations','Menu','Gallery','Messages','Settings'],active='Reservations',editing=null;
+$('#loginForm').addEventListener('submit',function(ev){ev.preventDefault();
+ if($('#u').value===db.settings.adminUser&&$('#p').value===db.settings.adminPass){sessionStorage.setItem('cafe_admin','1');show();}
+ else $('#loginErr').textContent='Wrong username or password. Demo: admin / admin123';});
+function show(){$('#loginBox').hidden=true;$('#panel').hidden=false;render();}
+function render(){
+ $('#stats').innerHTML='<div class="stat"><b>'+db.menu.length+'</b>Menu items</div><div class="stat"><b>'+db.reservations.length+'</b>Reservations</div><div class="stat"><b>'+db.reservations.filter(function(r){return r.status==='Pending';}).length+'</b>Pending</div><div class="stat"><b>'+db.feedback.length+'</b>Messages</div>';
+ $('#tabs').innerHTML=TABS.map(function(t){return '<button class="tab'+(t===active?' active':'')+'" data-tab="'+t+'">'+t+'</button>';}).join('');
+ document.querySelectorAll('#tabs .tab').forEach(function(b){b.onclick=function(){active=b.dataset.tab;editing=null;render();};});
+ ({Reservations:tabReservations,Menu:tabMenu,Gallery:tabGallery,Messages:tabMessages,Settings:tabSettings})[active]();
+}
+function tabReservations(){
+ var rows=db.reservations.map(function(r){return '<tr><td><b>'+esc(r.reference)+'</b><br>'+esc(r.date)+' '+esc(r.time)+'</td><td>'+esc(r.name)+'<br>'+esc(r.phone)+'</td><td>'+esc(r.guests)+' · '+esc(r.area)+(r.note?'<br><i>'+esc(r.note)+'</i>':'')+'</td><td>'+esc(r.status)+'</td><td><button class="btn small" data-act="confirm" data-ref="'+esc(r.reference)+'">Confirm</button> <button class="btn small ghost" data-act="done" data-ref="'+esc(r.reference)+'">Done</button> <button class="btn small danger" data-act="del" data-ref="'+esc(r.reference)+'">Delete</button></td></tr>';}).join('');
+ $('#tabBody').innerHTML=db.reservations.length?'<div class="table-scroll"><table><tr><th>Reference</th><th>Guest</th><th>Details</th><th>Status</th><th>Actions</th></tr>'+rows+'</table></div>':'<div class="panel">No reservations yet. Bookings from the website appear here instantly.</div>';
+ document.querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(){
+  if(b.dataset.act==='del')db.reservations=db.reservations.filter(function(r){return r.reference!==b.dataset.ref;});
+  else CafeDB.setReservationStatus(db,b.dataset.ref,b.dataset.act==='confirm'?'Confirmed':'Completed');
+  save();render();toast('Reservation updated');};});
+}
+function tabMenu(){
+ var item=editing||{name:'',category:db.categories[0],desc:'',price:'',tag:'',available:true};
+ var rows=db.menu.map(function(m){return '<tr><td><b>'+esc(m.name)+'</b><br><span style="color:var(--muted)">'+esc(m.category)+'</span></td><td>Rs '+Number(m.price).toLocaleString('en-IN')+'</td><td>'+(m.available?'Available':'Sold out')+'</td><td><button class="btn small" data-edit="'+m.id+'">Edit</button> <button class="btn small ghost" data-toggle="'+m.id+'">'+(m.available?'Sold out':'Available')+'</button> <button class="btn small danger" data-del="'+m.id+'">Delete</button></td></tr>';}).join('');
+ $('#tabBody').innerHTML='<form class="panel" id="menuForm" style="margin-bottom:24px"><h3 style="margin-top:0">'+(editing?'Edit':'Add')+' menu item</h3>'+
+ '<div class="grid2"><div><label>Name *</label><input id="mName" required value="'+esc(item.name)+'"></div><div><label>Category</label><select id="mCat">'+db.categories.map(function(c){return '<option'+(c===item.category?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select></div></div>'+
+ '<div class="grid2"><div><label>Price (NPR) *</label><input id="mPrice" type="number" min="0" required value="'+esc(item.price)+'"></div><div><label>Badge (optional)</label><input id="mTag" value="'+esc(item.tag||'')+'" placeholder="Popular"></div></div>'+
+ '<label>Description</label><input id="mDesc" value="'+esc(item.desc||'')+'">'+
+ '<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="mAvail" style="width:auto"'+(item.available?' checked':'')+'> Available</label>'+
+ '<button class="btn" style="margin-top:16px">'+(editing?'Save changes':'Add item')+'</button>'+(editing?' <button type="button" class="btn ghost" id="mCancel">Cancel</button>':'')+'</form>'+
+ '<div class="table-scroll"><table><tr><th>Item</th><th>Price</th><th>Status</th><th>Actions</th></tr>'+rows+'</table></div>';
+ $('#menuForm').onsubmit=function(ev){ev.preventDefault();
+  CafeDB.upsertMenu(db,{id:editing?editing.id:null,name:$('#mName').value.trim(),category:$('#mCat').value,desc:$('#mDesc').value.trim(),price:Number($('#mPrice').value),tag:$('#mTag').value.trim(),available:$('#mAvail').checked});
+  editing=null;save();render();toast('Menu saved — live on website');};
+ var cancel=$('#mCancel');if(cancel)cancel.onclick=function(){editing=null;render();};
+ document.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){editing=db.menu.filter(function(m){return m.id==b.dataset.edit;})[0];render();window.scrollTo(0,0);};});
+ document.querySelectorAll('[data-toggle]').forEach(function(b){b.onclick=function(){var m=db.menu.filter(function(x){return x.id==b.dataset.toggle;})[0];m.available=!m.available;save();render();};});
+ document.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){if(confirm('Delete this menu item?')){CafeDB.deleteMenu(db,Number(b.dataset.del));save();render();toast('Item deleted');}};});
+}
+function tabGallery(){
+ $('#tabBody').innerHTML='<form class="panel" id="gForm" style="margin-bottom:24px"><h3 style="margin-top:0">Add gallery tile</h3><div class="grid2"><div><label>Title *</label><input id="gTitle" required placeholder="Sunset at the lake"></div><div><label>Style</label><select id="gTone"><option value="a">Coffee</option><option value="b">Latte</option><option value="c">Bakery</option><option value="d">Garden</option><option value="e">Cold brew</option><option value="f">Sunset</option></select></div></div><button class="btn" style="margin-top:16px">Add to gallery</button></form>'+
+ '<div class="gallery">'+db.gallery.map(function(g){return '<div class="tile tone-'+esc(g.tone)+'"><span>'+esc(g.title)+'</span></div>';}).join('')+'</div>'+
+ '<div style="margin-top:18px">'+db.gallery.map(function(g){return '<button class="btn small danger" data-gdel="'+g.id+'" style="margin:4px">Delete “'+esc(g.title)+'”</button>';}).join('')+'</div>';
+ $('#gForm').onsubmit=function(ev){ev.preventDefault();db.gallery.push({id:db.seq.gallery++,title:$('#gTitle').value.trim(),tone:$('#gTone').value});save();render();toast('Gallery updated');};
+ document.querySelectorAll('[data-gdel]').forEach(function(b){b.onclick=function(){db.gallery=db.gallery.filter(function(g){return g.id!=b.dataset.gdel;});save();render();};});
+}
+function tabMessages(){
+ $('#tabBody').innerHTML=db.feedback.length?'<div class="table-scroll"><table><tr><th>From</th><th>Message</th><th>Action</th></tr>'+db.feedback.map(function(f,i){return '<tr><td><b>'+esc(f.name)+'</b><br>'+esc(f.contact)+'</td><td>'+esc(f.message)+'</td><td><button class="btn small danger" data-fdel="'+i+'">Delete</button></td></tr>';}).join('')+'</table></div>':'<div class="panel">No messages yet.</div>';
+ document.querySelectorAll('[data-fdel]').forEach(function(b){b.onclick=function(){db.feedback.splice(Number(b.dataset.fdel),1);save();render();};});
+}
+function tabSettings(){
+ var s=db.settings;
+ $('#tabBody').innerHTML='<form class="panel" id="sForm"><h3 style="margin-top:0">Cafe settings</h3>'+
+ '<div class="grid2"><div><label>Tagline</label><input id="sTag" value="'+esc(s.tagline)+'"></div><div><label>Hours</label><input id="sHours" value="'+esc(s.hours)+'"></div></div>'+
+ '<label>Address</label><input id="sAddr" value="'+esc(s.address)+'">'+
+ '<div class="grid2"><div><label>Phone</label><input id="sPhone" value="'+esc(s.phone)+'"></div><div><label>Email</label><input id="sEmail" value="'+esc(s.email)+'"></div></div>'+
+ '<div class="grid2"><div><label>Admin username</label><input id="sUser" value="'+esc(s.adminUser)+'"></div><div><label>Admin password</label><input id="sPass" value="'+esc(s.adminPass)+'"></div></div>'+
+ '<button class="btn" style="margin-top:18px">Save settings</button> <button type="button" class="btn ghost" id="exportBtn">Export data (JSON)</button> <button type="button" class="btn danger" id="resetBtn">Reset demo data</button></form>';
+ $('#sForm').onsubmit=function(ev){ev.preventDefault();
+  db.settings.tagline=$('#sTag').value;db.settings.hours=$('#sHours').value;db.settings.address=$('#sAddr').value;
+  db.settings.phone=$('#sPhone').value;db.settings.email=$('#sEmail').value;db.settings.adminUser=$('#sUser').value;db.settings.adminPass=$('#sPass').value;
+  save();toast('Settings saved');};
+ $('#exportBtn').onclick=function(){var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(db,null,2));a.download='pokhara-cafe-data.json';a.click();};
+ $('#resetBtn').onclick=function(){if(confirm('Reset all demo data to seed?')){localStorage.removeItem(CafeDB.KEY);db=CafeDB.load(localStorage);render();toast('Data reset');}};
+}
+if(sessionStorage.getItem('cafe_admin')==='1')show();
+})();
+</script></body></html>

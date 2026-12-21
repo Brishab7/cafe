@@ -42,11 +42,11 @@ $cats=[];foreach($items as $i){if(!in_array($i['category'],$cats))$cats[]=$i['ca
 <title>Pokhara Cafe — Specialty Coffee in Lakeside, Pokhara</title>
 <meta name="description" content="Pokhara Cafe, a white-themed specialty cafe on Lakeside Road, Pokhara. Coffee, bakery, meals and calm lake-side moments, daily 7 AM to 10 PM.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<link rel="stylesheet" href="assets/css/style.css?v=20261221b"></head><body>
 <header class="topbar"><div class="wrap nav">
 <a class="logo" href="#top"><span class="logo-mark">P</span><span>POKHARA CAFE<small>LAKESIDE · POKHARA</small></span></a>
 <button class="menu-btn" aria-label="Menu">☰</button>
-<nav class="links"><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a class="btn gold" href="#reserve">Reserve a table</a></nav>
+<nav class="links"><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a class="btn small" href="#reserve">Reserve a table</a></nav>
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid">
@@ -55,7 +55,7 @@ $cats=[];foreach($items as $i){if(!in_array($i['category'],$cats))$cats[]=$i['ca
 <p class="lead">A calm, white-themed specialty cafe on Lakeside Road — fresh espresso, warm bakery, honest meals and space to breathe by the lake.</p>
 <div class="hero-cta"><a class="btn" href="#menu">Explore the menu</a><a class="btn ghost" href="#reserve">Reserve a table</a></div>
 <div class="facts"><div><b>7 AM – 10 PM</b><span>Open daily</span></div><div><b>Lakeside</b><span>Ward 6, Pokhara</span></div><div><b>Fresh daily</b><span>Bakery &amp; brews</span></div></div></div>
-<div class="hero-art reveal"><span class="badge">☀ Open today till 10 PM</span><h3>Your table by the lake is waiting.</h3><p>Espresso, cold brew, croissants and quiet corners — made fresh through the day.</p></div>
+<div class="hero-art reveal"><span class="badge">☀ Open today till 10 PM</span><div class="hero-card"><h3>Your table by the lake is waiting.</h3><p>Espresso, cold brew, croissants and quiet corners — made fresh through the day.</p></div></div>
 </div></section>
 <section id="about"><div class="wrap about-grid">
 <div class="about-art reveal">🌿</div>
@@ -69,32 +69,32 @@ $cats=[];foreach($items as $i){if(!in_array($i['category'],$cats))$cats[]=$i['ca
 <div class="sec-head"><p class="eyebrow">Menu</p><h2>Made fresh, priced honestly</h2><p>Search or filter by category. Sample prices — the cafe updates them from the admin panel.</p></div>
 <div class="menu-tools"><input class="search" id="menuSearch" type="search" placeholder="Search cappuccino, croissant, pasta…"></div>
 <div class="chips"><button class="chip active" data-cat="All">All</button><button class="chip" data-cat="Hot Coffee">Hot Coffee</button><button class="chip" data-cat="Cold Coffee">Cold Coffee</button><button class="chip" data-cat="Espresso Collection">Espresso Collection</button><button class="chip" data-cat="Tea and Special Drinks">Tea and Special Drinks</button><button class="chip" data-cat="Milkshakes and Refreshments">Milkshakes and Refreshments</button><button class="chip" data-cat="Bakery and Desserts">Bakery and Desserts</button><button class="chip" data-cat="Snacks">Snacks</button><button class="chip" data-cat="Main Course and Meals">Main Course and Meals</button></div>
-<div class="menu-grid"><?php foreach($items as $i):?><article class="item" data-cat="<?=e($i['category'])?>"><span class="tag"><?=e($i['category'])?></span><div class="top"><h3><?=e($i['name'])?></h3><span class="price">Rs <?=e(number_format((float)$i['price']))?></span></div><p><?=e($i['description'])?></p></article><?php endforeach;?></div>
+<div class="menu-list"><?php foreach($items as $i):?><article class="dish" data-cat="<?=e($i['category'])?>"><div><h3><?=e($i['name'])?></h3><p><?=e($i['description'])?></p></div><div class="price">Rs <?=e(number_format((float)$i['price']))?></div></article><?php endforeach;?></div>
 <p id="menuEmpty" style="display:none;color:#cbb99f">Nothing matches that search yet — try another word.</p>
 </div></section>
 <section id="gallery"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Gallery</p><h2>Moments at Pokhara Cafe</h2><p>Real photos can be added from the admin panel; these tiles are placeholders for the design.</p></div>
-<div class="gallery"><div class="tile">Morning espresso</div><div class="tile">Lake-side seats</div><div class="tile">Fresh bakery</div><div class="tile">Golden hour</div></div>
+<div class="gallery"><div class="tile tone-a"><span>Morning espresso</span></div><div class="tile tone-d"><span>Lake-side seats</span></div><div class="tile tone-c"><span>Fresh bakery</span></div><div class="tile tone-f"><span>Golden hour</span></div><div class="tile tone-b"><span>Latte art</span></div><div class="tile tone-e"><span>Cold brew bar</span></div></div>
 </div></section>
-<section id="reserve" style="background:var(--paper)"><div class="wrap split">
+<section id="reserve" style="background:var(--paper)"><div class="wrap reserve-grid">
 <div class="reveal"><p class="eyebrow">Reservations</p><h2 style="font-size:42px;margin:10px 0">Reserve your table</h2>
 <p style="color:var(--muted)">Tell us when, and we will keep a table ready. You get a booking reference instantly; we confirm by phone.</p>
 <p style="margin-top:20px"><b>Open daily</b> · 7:00 AM – 10:00 PM<br><b>Find us</b> · Lakeside Road, Ward 6, Pokhara 33700, Nepal</p></div>
-<form class="card" method="post" action="#reserve"><?php if($notice):?><div class="notice"><?=e($notice)?></div><?php endif;?><?php if($error):?><div class="notice error"><?=e($error)?></div><?php endif;?><input type="hidden" name="csrf" value="<?=e(csrf())?>"><input type="hidden" name="form" value="reservation">
+<form class="panel" method="post" action="#reserve"><?php if($notice):?><div class="notice"><?=e($notice)?></div><?php endif;?><?php if($error):?><div class="notice error"><?=e($error)?></div><?php endif;?><input type="hidden" name="csrf" value="<?=e(csrf())?>"><input type="hidden" name="form" value="reservation">
 <label>Your name</label><input name="name" required maxlength="120">
-<div class="row"><div><label>Phone</label><input name="phone" required placeholder="98XXXXXXXX"></div>
+<div class="grid2"><div><label>Phone</label><input name="phone" required placeholder="98XXXXXXXX"></div>
 <div><label>Email (optional)</label><input name="email" type="email"></div></div>
-<div class="row"><div><label>Date</label><input name="date" type="date" required></div>
+<div class="grid2"><div><label>Date</label><input name="date" type="date" required></div>
 <div><label>Time</label><input name="time" type="time" min="07:00" max="21:30" required></div></div>
 <label>Guests</label><input name="guests" type="number" min="1" max="30" value="2" required>
 <label>Note (optional)</label><textarea name="note" placeholder="Window seat, birthday, quiet corner…"></textarea>
-<button class="btn gold" style="margin-top:20px;width:100%">Request reservation</button></form>
+<button class="btn small" style="margin-top:20px;width:100%">Request reservation</button></form>
 </div></section>
-<section id="contact"><div class="wrap split">
+<section id="contact"><div class="wrap reserve-grid">
 <div class="reveal"><p class="eyebrow">Contact</p><h2 style="font-size:42px;margin:10px 0">Say hello</h2>
 <p style="color:var(--muted)">Questions, events, or feedback — write to us.</p>
 <p style="margin-top:18px"><b>Email</b> · hello@pokharacafe.com<br><b>Address</b> · Lakeside Road, Ward 6, Pokhara<br><b>Hours</b> · Daily 7:00 AM – 10:00 PM</p></div>
-<form class="card" method="post" action="#contact"><input type="hidden" name="csrf" value="<?=e(csrf())?>"><input type="hidden" name="form" value="feedback">
+<form class="panel" method="post" action="#contact"><input type="hidden" name="csrf" value="<?=e(csrf())?>"><input type="hidden" name="form" value="feedback">
 <label>Your name</label><input name="name" required maxlength="120">
 <label>Email</label><input name="email" type="email">
 <label>Message</label><textarea name="message" required></textarea>
@@ -106,4 +106,12 @@ $cats=[];foreach($items as $i){if(!in_array($i['category'],$cats))$cats[]=$i['ca
 <div><h3>Explore</h3><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#reserve">Reservations</a></div>
 <div><h3>Visit</h3><a href="#contact">Contact</a><a href="admin.php">Admin</a><p>Lakeside Road, Ward 6<br>Pokhara 33700, Nepal</p></div>
 </div><p style="margin-top:34px;font-size:13px">© Pokhara Cafe. Sample menu prices shown for design; please confirm in cafe.</p></div></footer>
-<script src="assets/js/app.js"></script></body></html>
+<script>
+document.querySelector('.menu-btn').addEventListener('click',function(){document.querySelector('.links').classList.toggle('open')});
+var cat='All';
+function filt(){var q=document.getElementById('menuSearch').value.toLowerCase();document.querySelectorAll('.dish').forEach(function(d){d.style.display=((cat==='All'||d.dataset.cat===cat)&&d.textContent.toLowerCase().includes(q))?'':'none';});}
+document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.cat;document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('active',x===b);});filt();});});
+document.getElementById('menuSearch').addEventListener('input',filt);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script></body></html>

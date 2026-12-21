@@ -1,30 +1,32 @@
-# Pokhara Cafe — redesigned website
+# Pokhara Cafe — professional website (HTML/CSS/JS/PHP/MySQL)
 
-Aesthetic professional cafe website in plain HTML, CSS, JavaScript and PHP/MySQL.
-Warm cream/coffee design, menu with search + category filters, gallery, table
-reservations with booking reference, contact/feedback, and a secure admin panel.
+Premium editorial cafe website: hero, story, searchable menu with category
+filters, gallery, table reservations with booking reference, contact/feedback,
+and a full admin panel.
 
-## Run locally (XAMPP)
-1. Copy this folder into `htdocs/cafe` and start Apache + MySQL.
-2. Import `database.sql` in phpMyAdmin.
-3. Copy `config/config.example.php` to `config/config.php`; fill DB details.
-4. Create admin password hash:
-   `php -r "echo password_hash('your-password', PASSWORD_DEFAULT);"`
-   then insert into `admin_users` (see end of database.sql), or paste the hash
-   as `admin_password_hash` in config.php.
-5. Open `http://localhost/cafe/` and `http://localhost/cafe/admin.php`.
+## Live version (GitHub Pages) — fully functional on device
+`index.html` + `admin.html` + `assets/js/db.js` run a complete local database
+in the browser (localStorage): seeded menu/categories/gallery/settings,
+reservations saved with reference, feedback inbox, admin login
+(demo: `admin` / `admin123`, change it in Settings) with full CRUD for menu,
+reservations, gallery, messages and settings. Every button works and data
+persists on that device.
 
-Without a database the site still renders in demo mode with seed menu data
-(`data/seed.json`); reservations/messages are validated but not saved.
+Honest limit: GitHub Pages cannot run PHP/MySQL, so this live data is
+per-browser, not shared across phones. For one shared database for everyone,
+use the PHP/MySQL version below on hosting, or connect Supabase (needs the
+owner's Supabase account).
 
-## Deploy (cPanel / PHP hosting)
-Upload files to `public_html`, create MySQL database + user, import
-`database.sql`, set `config/config.php` (never commit real passwords).
+## PHP/MySQL version — shared database, auto-setup
+1. Upload all files to PHP/MySQL hosting (XAMPP `htdocs` or cPanel `public_html`).
+2. Open `setup.php` in the browser, enter DB details + admin username/password.
+   It creates the database, tables, menu seed and admin account, and writes
+   `config/config.php` automatically.
+3. **Delete `setup.php`** after setup.
+4. Website: `index.php` · Admin: `admin.php` (secure `password_verify` login,
+   PDO prepared statements, CSRF protection).
+5. `database.sql` is included for manual import if preferred.
 
-## GitHub Pages
-PHP does not run on GitHub Pages. `index.html` is a static preview of the same
-design with sample menu; forms work on the PHP version.
-
-## Before real use
-Replace sample menu prices, placeholder gallery tiles, phone/social links, and
-email with the cafe's real details. Add real photos via admin gallery paths.
+## Before real launch
+Replace sample prices, placeholder phone/email, and gallery tiles with real
+cafe details and photos (admin panel → Menu / Gallery / Settings).

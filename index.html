@@ -1,69 +1,92 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pokhara Cafe — Specialty Coffee in Lakeside, Pokhara</title>
-<meta name="description" content="Pokhara Cafe, a white-themed specialty cafe on Lakeside Road, Pokhara. Coffee, bakery, meals and calm lake-side moments, daily 7 AM to 10 PM.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<meta name="description" content="Pokhara Cafe, a specialty cafe on Lakeside Road, Pokhara. Coffee, bakery, meals and calm lake-side moments, daily 7 AM to 10 PM. Reserve a table online.">
+<meta property="og:title" content="Pokhara Cafe — Lakeside, Pokhara"><meta property="og:description" content="Slow mornings, beautiful coffee. Daily 7 AM – 10 PM, Lakeside Road, Pokhara.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=20261221b"></head><body>
 <header class="topbar"><div class="wrap nav">
 <a class="logo" href="#top"><span class="logo-mark">P</span><span>POKHARA CAFE<small>LAKESIDE · POKHARA</small></span></a>
-<button class="menu-btn" aria-label="Menu">☰</button>
-<nav class="links"><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a class="btn gold" href="#reserve">Reserve a table</a></nav>
+<button class="menu-btn" aria-label="Menu" id="menuBtn">☰</button>
+<nav class="links" id="navLinks"><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a class="btn small" href="#reserve">Reserve a table</a></nav>
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid">
-<div><p class="eyebrow">Specialty coffee · Lakeside, Pokhara</p>
-<h1>Slow mornings, <em>beautiful coffee.</em></h1>
-<p class="lead">A calm, white-themed specialty cafe on Lakeside Road — fresh espresso, warm bakery, honest meals and space to breathe by the lake.</p>
+<div><p class="eyebrow" id="heroTagline">Specialty coffee · Lakeside, Pokhara</p>
+<h1>Slow mornings,<br><em>beautiful coffee.</em></h1>
+<p class="lead">A calm specialty cafe on Lakeside Road — fresh espresso, warm bakery, honest meals and space to breathe by the lake.</p>
 <div class="hero-cta"><a class="btn" href="#menu">Explore the menu</a><a class="btn ghost" href="#reserve">Reserve a table</a></div>
-<div class="facts"><div><b>7 AM – 10 PM</b><span>Open daily</span></div><div><b>Lakeside</b><span>Ward 6, Pokhara</span></div><div><b>Fresh daily</b><span>Bakery &amp; brews</span></div></div></div>
-<div class="hero-art reveal"><span class="badge">☀ Open today till 10 PM</span><h3>Your table by the lake is waiting.</h3><p>Espresso, cold brew, croissants and quiet corners — made fresh through the day.</p></div>
+<div class="facts"><div><b id="factHours">7 AM – 10 PM</b><span>Open daily</span></div><div><b>Lakeside</b><span>Ward 6, Pokhara</span></div><div><b>Fresh daily</b><span>Bakery &amp; brews</span></div></div></div>
+<div class="hero-art reveal"><span class="badge" id="openBadge">☀ Open today</span>
+<div class="hero-card"><h3>Your table by the lake is waiting.</h3><p>Espresso, cold brew, croissants and quiet corners — made fresh through the day.</p></div></div>
 </div></section>
+<div class="marquee" aria-hidden="true"><span>Espresso</span>·<span>Cold Brew</span>·<span>Fresh Croissants</span>·<span>Masala Tea</span>·<span>Lakeside Views</span>·<span>Chicken Momo</span>·<span>Chocolate Cake</span></div>
 <section id="about"><div class="wrap about-grid">
 <div class="about-art reveal">🌿</div>
-<div class="reveal"><p class="eyebrow">Our story</p><h2 style="font-size:42px;margin:10px 0">A minimalist sanctuary in the heart of Lakeside</h2>
-<p style="color:var(--muted)">Pokhara Cafe began with a simple idea: great coffee, natural light and unhurried time. Whether you are starting a trek, finishing work, or watching the lake change colour, there is a seat here for you.</p>
-<div class="cards" style="grid-template-columns:1fr 1fr;margin-top:26px">
-<div class="card"><div class="icon">☕</div><h3>Specialty coffee</h3><p>Carefully brewed espresso, pour-overs and cold brew.</p></div>
-<div class="card"><div class="icon">🥐</div><h3>Fresh bakery</h3><p>Croissants and cakes baked every morning.</p></div></div></div>
-</div></section>
+<div class="reveal"><p class="eyebrow">Our story</p>
+<h2 style="font-size:clamp(36px,4.5vw,52px);margin:12px 0">A minimalist sanctuary in the heart of Lakeside</h2>
+<p style="color:var(--muted);font-size:17px">Pokhara Cafe began with a simple idea: great coffee, natural light and unhurried time. Whether you are starting a trek, finishing work, or watching the lake change colour, there is a seat here for you.</p>
+<div class="cards">
+<div class="card"><div class="icon">☕</div><h3>Specialty coffee</h3><p>Carefully brewed espresso, pour-overs and 18-hour cold brew.</p></div>
+<div class="card"><div class="icon">🥐</div><h3>Fresh bakery</h3><p>Croissants and cakes baked every morning.</p></div>
+<div class="card"><div class="icon">🌅</div><h3>Lake-side calm</h3><p>Quiet corners, natural light, Phewa Lake a minute away.</p></div>
+<div class="card"><div class="icon">💻</div><h3>Work friendly</h3><p>Comfortable tables for laptops, meetings and slow afternoons.</p></div>
+</div></div></div></section>
 <section class="menu-sec" id="menu"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">Menu</p><h2>Made fresh, priced honestly</h2><p>Search or filter by category. Sample prices — the cafe updates them from the admin panel.</p></div>
-<div class="menu-tools"><input class="search" id="menuSearch" type="search" placeholder="Search cappuccino, croissant, pasta…"></div>
-<div class="chips"><button class="chip active" data-cat="All">All</button><button class="chip" data-cat="Hot Coffee">Hot Coffee</button><button class="chip" data-cat="Cold Coffee">Cold Coffee</button><button class="chip" data-cat="Espresso Collection">Espresso Collection</button><button class="chip" data-cat="Tea and Special Drinks">Tea and Special Drinks</button><button class="chip" data-cat="Milkshakes and Refreshments">Milkshakes and Refreshments</button><button class="chip" data-cat="Bakery and Desserts">Bakery and Desserts</button><button class="chip" data-cat="Snacks">Snacks</button><button class="chip" data-cat="Main Course and Meals">Main Course and Meals</button></div>
-<div class="menu-grid"><article class="item" data-cat="Hot Coffee"><span class="tag">Hot Coffee</span><div class="top"><h3>Espresso</h3><span class="price">Rs 150</span></div><p>Rich single-origin espresso shot.</p></article><article class="item" data-cat="Hot Coffee"><span class="tag">Hot Coffee</span><div class="top"><h3>Cappuccino</h3><span class="price">Rs 280</span></div><p>Espresso, steamed milk and velvet foam.</p></article><article class="item" data-cat="Hot Coffee"><span class="tag">Hot Coffee</span><div class="top"><h3>Cafe Latte</h3><span class="price">Rs 300</span></div><p>Smooth milk coffee with latte art.</p></article><article class="item" data-cat="Cold Coffee"><span class="tag">Cold Coffee</span><div class="top"><h3>Iced Americano</h3><span class="price">Rs 250</span></div><p>Double espresso over ice.</p></article><article class="item" data-cat="Cold Coffee"><span class="tag">Cold Coffee</span><div class="top"><h3>Cold Brew</h3><span class="price">Rs 320</span></div><p>Slow-steeped 18 hours, served chilled.</p></article><article class="item" data-cat="Espresso Collection"><span class="tag">Espresso Collection</span><div class="top"><h3>Mocha</h3><span class="price">Rs 340</span></div><p>Espresso, chocolate and steamed milk.</p></article><article class="item" data-cat="Tea and Special Drinks"><span class="tag">Tea and Special Drinks</span><div class="top"><h3>Masala Tea</h3><span class="price">Rs 180</span></div><p>Spiced Nepali milk tea.</p></article><article class="item" data-cat="Tea and Special Drinks"><span class="tag">Tea and Special Drinks</span><div class="top"><h3>Himalayan Herbal Tea</h3><span class="price">Rs 220</span></div><p>Local herbs, honey and lemon.</p></article><article class="item" data-cat="Milkshakes and Refreshments"><span class="tag">Milkshakes and Refreshments</span><div class="top"><h3>Banana Milkshake</h3><span class="price">Rs 300</span></div><p>Fresh banana and vanilla ice cream.</p></article><article class="item" data-cat="Bakery and Desserts"><span class="tag">Bakery and Desserts</span><div class="top"><h3>Butter Croissant</h3><span class="price">Rs 220</span></div><p>Flaky, baked fresh every morning.</p></article><article class="item" data-cat="Bakery and Desserts"><span class="tag">Bakery and Desserts</span><div class="top"><h3>Chocolate Cake</h3><span class="price">Rs 350</span></div><p>Dark chocolate layer cake slice.</p></article><article class="item" data-cat="Snacks"><span class="tag">Snacks</span><div class="top"><h3>Veg Sandwich</h3><span class="price">Rs 280</span></div><p>Grilled garden vegetables and cheese.</p></article><article class="item" data-cat="Main Course and Meals"><span class="tag">Main Course and Meals</span><div class="top"><h3>Chicken Burger</h3><span class="price">Rs 450</span></div><p>Grilled chicken, house sauce, fries.</p></article><article class="item" data-cat="Main Course and Meals"><span class="tag">Main Course and Meals</span><div class="top"><h3>Veg Pasta</h3><span class="price">Rs 420</span></div><p>Creamy pasta with seasonal vegetables.</p></article></div>
-<p id="menuEmpty" style="display:none;color:#cbb99f">Nothing matches that search yet — try another word.</p>
+<div class="sec-head"><p class="eyebrow" style="color:#e9c896">Menu</p><h2>Made fresh, priced honestly</h2>
+<p>Search the menu or filter by category. Prices in NPR. Sample prices — update them anytime from the admin panel.</p></div>
+<div class="menu-tools"><input id="menuSearch" type="search" placeholder="Search cappuccino, momo, cake…" aria-label="Search menu"></div>
+<div class="chips" id="menuChips"></div>
+<div class="menu-list" id="menuList"></div>
+<p class="empty" id="menuEmpty" hidden>Nothing matches that search. Try another dish or category.</p>
 </div></section>
 <section id="gallery"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">Gallery</p><h2>Moments at Pokhara Cafe</h2><p>Real photos can be added from the admin panel; these tiles are placeholders for the design.</p></div>
-<div class="gallery"><div class="tile">Morning espresso</div><div class="tile">Lake-side seats</div><div class="tile">Fresh bakery</div><div class="tile">Golden hour</div></div>
+<div class="sec-head"><p class="eyebrow">Gallery</p><h2>Moments at Pokhara Cafe</h2><p>A glimpse of the bar, the bakery and the lake light. Replace these tiles with real photos from the admin panel.</p></div>
+<div class="gallery" id="galleryGrid"></div>
 </div></section>
-<section id="reserve" style="background:var(--paper)"><div class="wrap split">
-<div class="reveal"><p class="eyebrow">Reservations</p><h2 style="font-size:42px;margin:10px 0">Reserve your table</h2>
-<p style="color:var(--muted)">Tell us when, and we will keep a table ready. You get a booking reference instantly; we confirm by phone.</p>
-<p style="margin-top:20px"><b>Open daily</b> · 7:00 AM – 10:00 PM<br><b>Find us</b> · Lakeside Road, Ward 6, Pokhara 33700, Nepal</p></div>
-<form class="card" method="post" action="#reserve"><div class="notice">Static preview — reservation and contact forms work on the PHP version. Sample menu prices, update before real use.</div><input type="hidden" name="form" value="reservation">
-<label>Your name</label><input name="name" required maxlength="120">
-<div class="row"><div><label>Phone</label><input name="phone" required placeholder="98XXXXXXXX"></div>
-<div><label>Email (optional)</label><input name="email" type="email"></div></div>
-<div class="row"><div><label>Date</label><input name="date" type="date" required></div>
-<div><label>Time</label><input name="time" type="time" min="07:00" max="21:30" required></div></div>
-<label>Guests</label><input name="guests" type="number" min="1" max="30" value="2" required>
-<label>Note (optional)</label><textarea name="note" placeholder="Window seat, birthday, quiet corner…"></textarea>
-<button class="btn gold" style="margin-top:20px;width:100%">Request reservation</button></form>
-</div></section>
-<section id="contact"><div class="wrap split">
-<div class="reveal"><p class="eyebrow">Contact</p><h2 style="font-size:42px;margin:10px 0">Say hello</h2>
-<p style="color:var(--muted)">Questions, events, or feedback — write to us.</p>
-<p style="margin-top:18px"><b>Email</b> · hello@pokharacafe.com<br><b>Address</b> · Lakeside Road, Ward 6, Pokhara<br><b>Hours</b> · Daily 7:00 AM – 10:00 PM</p></div>
-<form class="card" method="post" action="#contact"><input type="hidden" name="form" value="feedback">
-<label>Your name</label><input name="name" required maxlength="120">
-<label>Email</label><input name="email" type="email">
-<label>Message</label><textarea name="message" required></textarea>
-<button class="btn" style="margin-top:20px;width:100%">Send message</button></form>
-</div></section>
+<section id="reserve"><div class="wrap reserve-grid">
+<div class="reveal"><p class="eyebrow">Reservations</p>
+<h2 style="font-size:clamp(36px,4.5vw,52px);margin:12px 0">Reserve your table</h2>
+<p style="color:var(--muted);font-size:17px">Tell us when you are coming and we will keep a table ready. You get a booking reference instantly — show it when you arrive.</p>
+<div class="notice"><b>Opening hours:</b> <span id="hoursText">Daily 7:00 AM – 10:00 PM</span><br>
+<b>Find us:</b> <span id="addressText">Lakeside Road, Ward 6, Pokhara</span><br>
+<b>Call:</b> <span id="phoneText"></span> · <b>Email:</b> <span id="emailText"></span></div></div>
+<form class="panel" id="reserveForm">
+<h3 style="margin-top:0;font-size:26px">Book a table</h3>
+<div class="grid2"><div><label for="rName">Your name *</label><input id="rName" required autocomplete="name"></div>
+<div><label for="rPhone">Phone *</label><input id="rPhone" required autocomplete="tel" placeholder="98XXXXXXXX"></div></div>
+<div class="grid2"><div><label for="rDate">Date *</label><input id="rDate" type="date" required></div>
+<div><label for="rTime">Time *</label><input id="rTime" type="time" required min="07:00" max="21:30"></div></div>
+<div class="grid2"><div><label for="rGuests">Guests *</label><select id="rGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></div>
+<div><label for="rArea">Seating</label><select id="rArea"><option>Indoor</option><option>Lake-side</option><option>Garden</option><option>Work corner</option></select></div></div>
+<label for="rNote">Special request</label><textarea id="rNote" rows="3" placeholder="Birthday, window seat, wheelchair access…"></textarea>
+<button class="btn" style="margin-top:20px;width:100%" type="submit">Confirm reservation</button>
+<div class="notice" id="reserveResult" hidden></div>
+</form></div></section>
+<section id="contact" style="padding-top:0"><div class="wrap reserve-grid">
+<div class="reveal"><p class="eyebrow">Contact</p>
+<h2 style="font-size:clamp(36px,4.5vw,52px);margin:12px 0">Say hello</h2>
+<p style="color:var(--muted);font-size:17px">Questions, events, bulk orders or feedback — send a message and the cafe team will see it in the admin panel.</p>
+<p><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Lakeside+Road+Pokhara" target="_blank" rel="noopener">📍 Open in Google Maps</a></p></div>
+<form class="panel" id="feedbackForm">
+<h3 style="margin-top:0;font-size:26px">Send a message</h3>
+<div class="grid2"><div><label for="fName">Name *</label><input id="fName" required></div>
+<div><label for="fContact">Phone or email</label><input id="fContact"></div></div>
+<label for="fMsg">Message *</label><textarea id="fMsg" rows="4" required></textarea>
+<button class="btn" style="margin-top:20px" type="submit">Send message</button>
+</form></div></section>
 </main>
-<footer><div class="wrap"><div class="foot">
-<div><h3>Pokhara Cafe</h3><p>Specialty coffee and calm moments on Lakeside Road, Pokhara. Open daily 7 AM – 10 PM.</p></div>
-<div><h3>Explore</h3><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#reserve">Reservations</a></div>
-<div><h3>Visit</h3><a href="#contact">Contact</a><a href="admin.php">Admin</a><p>Lakeside Road, Ward 6<br>Pokhara 33700, Nepal</p></div>
-</div><p style="margin-top:34px;font-size:13px">© Pokhara Cafe. Sample menu prices shown for design; please confirm in cafe.</p></div></footer>
-<script src="assets/js/app.js"></script></body></html>
+<footer><div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="#top" style="color:#fff8ec"><span class="logo-mark">P</span><span>POKHARA CAFE<small>LAKESIDE · POKHARA</small></span></a>
+<p style="color:#cdb99e;max-width:380px">Specialty coffee, fresh bakery and calm lake-side moments on Lakeside Road, Pokhara.</p></div>
+<div><h3 style="color:#fff8ec">Visit</h3><a href="#menu">Menu</a><a href="#reserve">Reserve a table</a><a href="#gallery">Gallery</a><a href="admin.html">Cafe admin</a></div>
+<div><h3 style="color:#fff8ec">Contact</h3><p id="footContact" style="color:#cdb99e"></p></div>
+</div>
+<div class="foot-bottom"><span>© <span id="year"></span> Pokhara Cafe, Lakeside, Pokhara.</span><span>Daily 7 AM – 10 PM</span></div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/js/db.js?v=20261221b"></script>
+<script src="assets/js/app.js?v=20261221b"></script>
+</body></html>
