@@ -1,0 +1,86 @@
+[
+ {
+  "category": "Hot Coffee",
+  "name": "Espresso",
+  "description": "Rich single-origin espresso shot.",
+  "price": 150
+ },
+ {
+  "category": "Hot Coffee",
+  "name": "Cappuccino",
+  "description": "Espresso, steamed milk and velvet foam.",
+  "price": 280
+ },
+ {
+  "category": "Hot Coffee",
+  "name": "Cafe Latte",
+  "description": "Smooth milk coffee with latte art.",
+  "price": 300
+ },
+ {
+  "category": "Cold Coffee",
+  "name": "Iced Americano",
+  "description": "Double espresso over ice.",
+  "price": 250
+ },
+ {
+  "category": "Cold Coffee",
+  "name": "Cold Brew",
+  "description": "Slow-steeped 18 hours, served chilled.",
+  "price": 320
+ },
+ {
+  "category": "Espresso Collection",
+  "name": "Mocha",
+  "description": "Espresso, chocolate and steamed milk.",
+  "price": 340
+ },
+ {
+  "category": "Tea and Special Drinks",
+  "name": "Masala Tea",
+  "description": "Spiced Nepali milk tea.",
+  "price": 180
+ },
+ {
+  "category": "Tea and Special Drinks",
+  "name": "Himalayan Herbal Tea",
+  "description": "Local herbs, honey and lemon.",
+  "price": 220
+ },
+ {
+  "category": "Milkshakes and Refreshments",
+  "name": "Banana Milkshake",
+  "description": "Fresh banana and vanilla ice cream.",
+  "price": 300
+ },
+ {
+  "category": "Bakery and Desserts",
+  "name": "Butter Croissant",
+  "description": "Flaky, baked fresh every morning.",
+  "price": 220
+ },
+ {
+  "category": "Bakery and Desserts",
+  "name": "Chocolate Cake",
+  "description": "Dark chocolate layer cake slice.",
+  "price": 350
+ },
+ {
+  "category": "Snacks",
+  "name": "Veg Sandwich",
+  "description": "Grilled garden vegetables and cheese.",
+  "price": 280
+ },
+ {
+  "category": "Main Course and Meals",
+  "name": "Chicken Burger",
+  "description": "Grilled chicken, house sauce, fries.",
+  "price": 450
+ },
+ {
+  "category": "Main Course and Meals",
+  "name": "Veg Pasta",
+  "description": "Creamy pasta with seasonal vegetables.",
+  "price": 420
+ }
+]
