@@ -66,7 +66,7 @@ $cats=[];foreach($items as $i){if(!in_array($i['category'],$cats))$cats[]=$i['ca
 <div class="card"><div class="icon">🥐</div><h3>Fresh bakery</h3><p>Croissants and cakes baked every morning.</p></div></div></div>
 </div></section>
 <section class="menu-sec" id="menu"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">Menu</p><h2>Made fresh, priced honestly</h2><p>Search or filter by category. Sample prices — the cafe updates them from the admin panel.</p></div>
+<div class="sec-head"><p class="eyebrow">Menu</p><h2>Made fresh, priced honestly</h2><p>Search or filter by category. Prices in NPR.</p></div>
 <div class="menu-tools"><input class="search" id="menuSearch" type="search" placeholder="Search cappuccino, croissant, pasta…"></div>
 <div class="chips"><button class="chip active" data-cat="All">All</button><button class="chip" data-cat="Hot Coffee">Hot Coffee</button><button class="chip" data-cat="Cold Coffee">Cold Coffee</button><button class="chip" data-cat="Espresso Collection">Espresso Collection</button><button class="chip" data-cat="Tea and Special Drinks">Tea and Special Drinks</button><button class="chip" data-cat="Milkshakes and Refreshments">Milkshakes and Refreshments</button><button class="chip" data-cat="Bakery and Desserts">Bakery and Desserts</button><button class="chip" data-cat="Snacks">Snacks</button><button class="chip" data-cat="Main Course and Meals">Main Course and Meals</button></div>
 <div class="menu-list"><?php foreach($items as $i):?><article class="dish" data-cat="<?=e($i['category'])?>"><div><h3><?=e($i['name'])?></h3><p><?=e($i['description'])?></p></div><div class="price">Rs <?=e(number_format((float)$i['price']))?></div></article><?php endforeach;?></div>
@@ -82,7 +82,7 @@ $cats=[];foreach($items as $i){if(!in_array($i['category'],$cats))$cats[]=$i['ca
 <p style="margin-top:20px"><b>Open daily</b> · 7:00 AM – 10:00 PM<br><b>Find us</b> · Lakeside Road, Ward 6, Pokhara 33700, Nepal</p></div>
 <form class="panel" method="post" action="#reserve"><?php if($notice):?><div class="notice"><?=e($notice)?></div><?php endif;?><?php if($error):?><div class="notice error"><?=e($error)?></div><?php endif;?><input type="hidden" name="csrf" value="<?=e(csrf())?>"><input type="hidden" name="form" value="reservation">
 <label>Your name</label><input name="name" required maxlength="120">
-<div class="grid2"><div><label>Phone</label><input name="phone" required placeholder="98XXXXXXXX"></div>
+<div class="grid2"><div><label>Phone</label><input name="phone" required placeholder="Your phone number"></div>
 <div><label>Email (optional)</label><input name="email" type="email"></div></div>
 <div class="grid2"><div><label>Date</label><input name="date" type="date" required></div>
 <div><label>Time</label><input name="time" type="time" min="07:00" max="21:30" required></div></div>
@@ -105,7 +105,7 @@ $cats=[];foreach($items as $i){if(!in_array($i['category'],$cats))$cats[]=$i['ca
 <div><h3>Pokhara Cafe</h3><p>Specialty coffee and calm moments on Lakeside Road, Pokhara. Open daily 7 AM – 10 PM.</p></div>
 <div><h3>Explore</h3><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#reserve">Reservations</a></div>
 <div><h3>Visit</h3><a href="#contact">Contact</a><a href="admin.php">Admin</a><p>Lakeside Road, Ward 6<br>Pokhara 33700, Nepal</p></div>
-</div><p style="margin-top:34px;font-size:13px">© Pokhara Cafe. Sample menu prices shown for design; please confirm in cafe.</p></div></footer>
+</div><p style="margin-top:34px;font-size:13px">© Pokhara Cafe.</p></div></footer>
 <script>
 document.querySelector('.menu-btn').addEventListener('click',function(){document.querySelector('.links').classList.toggle('open')});
 var cat='All';

@@ -9,8 +9,9 @@ document.querySelectorAll('#navLinks a').forEach(function(a){a.addEventListener(
 /* settings */
 var s=db.settings;
 $('#heroTagline').textContent=s.tagline;$('#hoursText').textContent=s.hours;$('#addressText').textContent=s.address;
-$('#phoneText').textContent=s.phone;$('#emailText').textContent=s.email;
-$('#footContact').innerHTML=esc(s.address)+'<br>'+esc(s.phone)+'<br>'+esc(s.email)+'<br>'+esc(s.hours);
+var phone=/X{3,}/.test(s.phone||'')?'':s.phone;
+$('#phoneText').textContent=phone||'—';$('#emailText').textContent=s.email;
+$('#footContact').innerHTML=esc(s.address)+(phone?'<br>'+esc(phone):'')+'<br>'+esc(s.email)+'<br>'+esc(s.hours);
 $('#year').textContent=new Date().getFullYear();
 var h=new Date().getHours();
 $('#openBadge').textContent=(h>=7&&h<22)?'☀ Open now · till 10 PM':'🌙 Opens 7 AM';

@@ -10,9 +10,9 @@
 <div class="admin-wrap">
 <div id="loginBox" class="panel" style="max-width:440px;margin:60px auto">
 <h2 style="margin-top:0">Cafe admin login</h2>
-<p style="color:var(--muted)">Demo login for the live GitHub Pages version. Data is stored in this browser only — for shared data across devices, deploy the PHP/MySQL version (<code>setup.php</code>) on hosting or connect Supabase.</p>
+<p style="color:var(--muted)">Data is stored in this browser only — for shared data across devices, deploy the PHP/MySQL version (<code>setup.php</code>) on hosting or connect Supabase.</p>
 <form id="loginForm"><label>Username</label><input id="u" autocomplete="username" value="admin">
-<label>Password</label><input id="p" type="password" autocomplete="current-password" placeholder="admin123 (demo)">
+<label>Password</label><input id="p" type="password" autocomplete="current-password" placeholder="Password">
 <button class="btn" style="margin-top:20px;width:100%">Open admin panel</button>
 <p id="loginErr" style="color:#8c2f1b"></p></form></div>
 
@@ -36,7 +36,7 @@ function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');setT
 var TABS=['Reservations','Menu','Gallery','Messages','Settings'],active='Reservations',editing=null;
 $('#loginForm').addEventListener('submit',function(ev){ev.preventDefault();
  if($('#u').value===db.settings.adminUser&&$('#p').value===db.settings.adminPass){sessionStorage.setItem('cafe_admin','1');show();}
- else $('#loginErr').textContent='Wrong username or password. Demo: admin / admin123';});
+ else $('#loginErr').textContent='Wrong username or password.';});
 function show(){$('#loginBox').hidden=true;$('#panel').hidden=false;render();}
 function render(){
  $('#stats').innerHTML='<div class="stat"><b>'+db.menu.length+'</b>Menu items</div><div class="stat"><b>'+db.reservations.length+'</b>Reservations</div><div class="stat"><b>'+db.reservations.filter(function(r){return r.status==='Pending';}).length+'</b>Pending</div><div class="stat"><b>'+db.feedback.length+'</b>Messages</div>';
